@@ -472,7 +472,7 @@
 @push('scripts')
 <script>
     document.addEventListener('DOMContentLoaded', () => {
-        const pegawaiUrlTemplate = @json(route('api.pegawai.by_divisi', ['id_divisi' => '__ID_DIVISI__']));
+        const pegawaiUrlTemplate = @json(route('api.pegawai.by_divisi', ['id_divisi' => '__ID_DIVISI__'], false));
 
         const form = document.getElementById('form-lembur-master-detail');
         const tglInput = document.getElementById('tgl_dibutuhkan');

@@ -174,4 +174,25 @@ class LemburSingleTest extends TestCase
         $response->assertSessionHasInput('id_pegawai', 1001);
         $response->assertSessionHasInput('uraian_lembur', 'Backup database akhir tahun');
     }
+
+    public function test_uses_relative_api_url_and_trusts_cloudflare_https_proxy_headers(): void
+    {
+        $oracle = Mockery::mock(ConnectionInterface::class);
+        $oracle->shouldReceive('select')->twice()->andReturn([]);
+
+        DB::shouldReceive('connection')
+            ->with('oracle')
+            ->andReturn($oracle);
+
+        $response = $this->withHeaders([
+            'X-Forwarded-Proto' => 'https',
+            'X-Forwarded-Host' => 'lembur.example.com',
+            'X-Forwarded-Port' => '443',
+        ])->get('/');
+
+        $response->assertStatus(200);
+        $response->assertSee(json_encode('/api/pegawai-by-divisi/__ID_DIVISI__'), false);
+        $response->assertSee('action="https://lembur.example.com/lembur-single"', false);
+        $response->assertDontSee('http://lembur.example.com', false);
+    }
 }
