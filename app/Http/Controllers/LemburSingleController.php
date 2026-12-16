@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Database\ConnectionInterface;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -13,18 +12,6 @@ use Illuminate\View\View;
 
 class LemburSingleController extends Controller
 {
-    /**
-     * Ambil koneksi database Oracle.
-     */
-    private function oracle(): ConnectionInterface
-    {
-        return DB::connection('oracle');
-    }
-
-    /**
-     * Tampilkan halaman pengajuan surat lembur (Konsep 1: Single Data)
-     * beserta daftar divisi dan 15 riwayat lembur terbaru.
-     */
     public function index(): View
     {
         $divisiList = [];
@@ -32,11 +19,13 @@ class LemburSingleController extends Controller
         $dbError = null;
 
         try {
-            $divisiList = $this->oracle()->select(
+            $oracle = DB::connection('oracle');
+
+            $divisiList = $oracle->select(
                 'SELECT ID_DIVISI, NAMA_DIVISI FROM M_DIVISI ORDER BY NAMA_DIVISI ASC'
             );
 
-            $riwayatLembur = $this->oracle()->select("
+            $riwayatLembur = $oracle->select("
                 SELECT * FROM (
                     SELECT
                         l.ID_TRANSAKSI,
@@ -61,32 +50,21 @@ class LemburSingleController extends Controller
                 ) WHERE ROWNUM <= 15
             ");
         } catch (\Throwable $e) {
-            Log::error('Gagal memuat data awal LemburSingleController', [
-                'error' => $e->getMessage(),
-            ]);
+            Log::error('Gagal memuat data lembur single', ['error' => $e->getMessage()]);
             $dbError = 'Koneksi database Oracle bermasalah: ' . $e->getMessage();
         }
 
-        return view('lembur.single', [
-            'divisiList' => $divisiList,
-            'riwayatLembur' => $riwayatLembur,
-            'dbError' => $dbError,
-        ]);
+        return view('lembur.single', compact('divisiList', 'riwayatLembur', 'dbError'));
     }
 
-    /**
-     * Ambil daftar pegawai berdasarkan ID_DIVISI dalam format JSON.
-     */
     public function getPegawaiByDivisi(string $id_divisi): JsonResponse
     {
         if (! is_numeric($id_divisi)) {
-            return response()->json([
-                'message' => 'Parameter ID Divisi tidak valid.',
-            ], 422);
+            return response()->json(['message' => 'Parameter ID Divisi tidak valid.'], 422);
         }
 
         try {
-            $pegawaiList = $this->oracle()->select("
+            $pegawaiList = DB::connection('oracle')->select("
                 SELECT
                     p.NIK_ID,
                     p.NAMA_PEGAWAI,
@@ -101,20 +79,17 @@ class LemburSingleController extends Controller
 
             return response()->json($pegawaiList);
         } catch (\Throwable $e) {
-            Log::error('Gagal mengambil daftar pegawai by divisi', [
+            Log::error('Gagal mengambil pegawai by divisi', [
                 'id_divisi' => $id_divisi,
                 'error' => $e->getMessage(),
             ]);
 
             return response()->json([
-                'message' => 'Gagal memuat daftar pegawai dari database Oracle.',
+                'message' => 'Gagal memuat daftar pegawai dari database.',
             ], 500);
         }
     }
 
-    /**
-     * Validasi dan simpan pengajuan surat lembur single ke tabel DATA_LEMBUR_PEGAWAI.
-     */
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
@@ -149,7 +124,7 @@ class LemburSingleController extends Controller
                 : 'LATIHAN';
             $userCreate = mb_substr((string) $userCreate, 0, 50);
 
-            $this->oracle()->insert("
+            DB::connection('oracle')->insert("
                 INSERT INTO DATA_LEMBUR_PEGAWAI (
                     ID_TRANSAKSI,
                     ID_DIVISI,
@@ -188,9 +163,7 @@ class LemburSingleController extends Controller
                 ->route('lembur.single.index')
                 ->with('success', 'Pengajuan surat lembur berhasil disimpan.');
         } catch (\Throwable $e) {
-            Log::error('Gagal menyimpan pengajuan surat lembur', [
-                'error' => $e->getMessage(),
-            ]);
+            Log::error('Gagal menyimpan lembur single', ['error' => $e->getMessage()]);
 
             return redirect()
                 ->back()

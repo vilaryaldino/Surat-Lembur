@@ -1,25 +1,20 @@
 @extends('layouts.app')
 
-@section('title', 'Pengajuan Surat Lembur - Konsep 1 (Single Data)')
-@section('subtitle', 'Konsep 1 • Single Data (1 Pegawai & 1 Tanggal Lembur)')
+@section('title', 'Pengajuan Surat Lembur - Single Data')
+@section('subtitle', 'Input Pengajuan Lembur Pegawai')
 
 @section('content')
-    {{-- Form Card --}}
     <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-4 sm:px-6 py-4 border-b border-slate-100 bg-slate-50/70">
-            <h2 class="text-base font-semibold text-slate-900">Form Pengajuan Lembur (Single Data)</h2>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-                Lengkapi data sesuai urutan di bawah ini untuk mengajukan lembur 1 pegawai.
-            </p>
+            <h2 class="text-base font-semibold text-slate-900">Form Pengajuan Lembur</h2>
         </div>
 
         <form id="form-lembur-single" action="{{ route('lembur.single.store') }}" method="POST" class="p-4 sm:p-6 space-y-5">
             @csrf
 
-            {{-- 1. Tanggal Dibutuhkan --}}
             <div>
                 <label for="tgl_dibutuhkan" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                    1. Tanggal Dibutuhkan <span class="text-rose-500">*</span>
+                    Tanggal Dibutuhkan <span class="text-rose-500">*</span>
                 </label>
                 <div class="relative">
                     <input
@@ -43,12 +38,10 @@
                 @enderror
             </div>
 
-            {{-- 2. Divisi & 3. Pegawai --}}
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-                {{-- 2. Divisi --}}
                 <div>
                     <label for="id_divisi" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                        2. Divisi <span class="text-rose-500">*</span>
+                        Divisi <span class="text-rose-500">*</span>
                     </label>
                     <select
                         name="id_divisi"
@@ -68,10 +61,9 @@
                     @enderror
                 </div>
 
-                {{-- 3. Pegawai --}}
                 <div>
                     <label for="id_pegawai" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                        3. Pegawai <span class="text-rose-500">*</span>
+                        Pegawai <span class="text-rose-500">*</span>
                     </label>
                     <select
                         name="id_pegawai"
@@ -89,10 +81,9 @@
                 </div>
             </div>
 
-            {{-- 4. Jenis Lembur --}}
             <div>
                 <span class="block text-sm font-semibold text-slate-700 mb-2">
-                    4. Jenis Lembur <span class="text-rose-500">*</span>
+                    Jenis Lembur <span class="text-rose-500">*</span>
                 </span>
                 {{-- // TODO: Sesuaikan kode CHAR(1) jika standar database berbeda --}}
                 <div class="grid grid-cols-2 gap-3">
@@ -111,10 +102,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0" />
                                 </svg>
                             </span>
-                            <div>
-                                <p class="text-sm font-semibold text-slate-900">Hari Kerja</p>
-                                <p class="text-xs text-slate-500">Kode: 1</p>
-                            </div>
+                            <span class="text-sm font-semibold text-slate-900">Hari Kerja</span>
                         </div>
                     </label>
 
@@ -132,10 +120,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
                                 </svg>
                             </span>
-                            <div>
-                                <p class="text-sm font-semibold text-slate-900">Hari Libur</p>
-                                <p class="text-xs text-slate-500">Kode: 2</p>
-                            </div>
+                            <span class="text-sm font-semibold text-slate-900">Hari Libur</span>
                         </div>
                     </label>
                 </div>
@@ -144,11 +129,10 @@
                 @enderror
             </div>
 
-            {{-- 5. Uraian Lembur --}}
             <div>
                 <div class="flex items-center justify-between mb-1.5">
                     <label for="uraian_lembur" class="block text-sm font-semibold text-slate-700">
-                        5. Uraian Lembur <span class="text-rose-500">*</span>
+                        Uraian Lembur <span class="text-rose-500">*</span>
                     </label>
                     <span id="uraian_counter" class="text-xs font-medium text-slate-500 tabular-nums">
                         0 / 100
@@ -160,7 +144,7 @@
                     rows="3"
                     maxlength="100"
                     required
-                    placeholder="Tuliskan pekerjaan yang dilakukan saat lembur (maks. 100 karakter)..."
+                    placeholder="Keterangan pekerjaan lembur (maks. 100 karakter)"
                     class="w-full rounded-xl border {{ $errors->has('uraian_lembur') ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-200' : 'border-slate-300 focus:border-indigo-500 focus:ring-indigo-200' }} bg-white px-4 py-3 text-sm sm:text-base text-slate-900 shadow-xs focus:outline-none focus:ring-4 transition resize-none"
                 >{{ old('uraian_lembur') }}</textarea>
                 @error('uraian_lembur')
@@ -168,12 +152,10 @@
                 @enderror
             </div>
 
-            {{-- 6. Jam Mulai & 7. Jam Selesai --}}
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-                {{-- 6. Jam Mulai --}}
                 <div>
                     <label for="jam_mulai" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                        6. Jam Mulai (24 Jam) <span class="text-rose-500">*</span>
+                        Jam Mulai <span class="text-rose-500">*</span>
                     </label>
                     <div class="relative">
                         <input
@@ -197,10 +179,9 @@
                     @enderror
                 </div>
 
-                {{-- 7. Jam Selesai --}}
                 <div>
                     <label for="jam_selesai" class="block text-sm font-semibold text-slate-700 mb-1.5">
-                        7. Jam Selesai (24 Jam) <span class="text-rose-500">*</span>
+                        Jam Selesai <span class="text-rose-500">*</span>
                     </label>
                     <div class="relative">
                         <input
@@ -225,14 +206,13 @@
                 </div>
             </div>
 
-            {{-- Submit Button --}}
             <div class="pt-2 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3">
                 <button
                     type="reset"
                     id="btn-reset"
                     class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-50 active:bg-slate-100 transition cursor-pointer"
                 >
-                    Reset Form
+                    Reset
                 </button>
                 <button
                     type="submit"
@@ -242,20 +222,17 @@
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                     </svg>
-                    <span>Simpan Pengajuan Lembur</span>
+                    <span>Simpan Pengajuan</span>
                 </button>
             </div>
         </form>
     </section>
 
-    {{-- Riwayat Input Terbaru (15 Data Terakhir) --}}
     <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-4 sm:px-6 py-4 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between gap-2">
             <div>
-                <h2 class="text-base font-semibold text-slate-900">Riwayat Input Terbaru (Single Data)</h2>
-                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-                    Menampilkan maksimal 15 transaksi terakhir dari tabel DATA_LEMBUR_PEGAWAI.
-                </p>
+                <h2 class="text-base font-semibold text-slate-900">Riwayat Input Terbaru</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">15 pengajuan terakhir</p>
             </div>
             <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-200/80 text-slate-700 shrink-0">
                 {{ count($riwayatLembur) }} Data
@@ -264,16 +241,10 @@
 
         @if (count($riwayatLembur) === 0)
             <div class="p-8 text-center">
-                <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
-                    </svg>
-                </div>
                 <p class="text-sm font-medium text-slate-700">Belum ada data riwayat lembur</p>
-                <p class="text-xs text-slate-500 mt-1">Data pengajuan yang baru disimpan akan tampil di sini.</p>
+                <p class="text-xs text-slate-500 mt-1">Data pengajuan yang disimpan akan tampil di sini.</p>
             </div>
         @else
-            {{-- Mobile View: Card List --}}
             <div class="sm:hidden divide-y divide-slate-100">
                 @foreach ($riwayatLembur as $item)
                     @php
@@ -305,7 +276,7 @@
                                 <span class="font-medium text-slate-800">{{ $item->tgl_dibutuhkan_fmt ?? $item->tgl_dibutuhkan }}</span>
                             </div>
                             <div>
-                                <span class="text-slate-400 block">ID Transaksi</span>
+                                <span class="text-slate-400 block">No. Transaksi</span>
                                 <span class="font-medium text-slate-800">#{{ $item->id_transaksi }}</span>
                             </div>
                             <div class="col-span-2">
@@ -317,7 +288,6 @@
                 @endforeach
             </div>
 
-            {{-- Desktop View: Table --}}
             <div class="hidden sm:block overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
@@ -386,14 +356,11 @@
         const divisiSelect = document.getElementById('id_divisi');
         const pegawaiSelect = document.getElementById('id_pegawai');
         const pegawaiStatus = document.getElementById('pegawai-status');
-
         const uraianInput = document.getElementById('uraian_lembur');
         const uraianCounter = document.getElementById('uraian_counter');
-
         const tglInput = document.getElementById('tgl_dibutuhkan');
         const jamMulaiInput = document.getElementById('jam_mulai');
         const jamSelesaiInput = document.getElementById('jam_selesai');
-
         const form = document.getElementById('form-lembur-single');
         const btnSubmit = document.getElementById('btn-submit');
         const btnReset = document.getElementById('btn-reset');
@@ -528,7 +495,7 @@
 
                 if (!Array.isArray(data) || data.length === 0) {
                     resetPegawaiSelect('-- Tidak ada pegawai pada divisi ini --');
-                    setPegawaiStatus('Tidak ditemukan pegawai aktif di divisi terpilih.');
+                    setPegawaiStatus('Tidak ditemukan pegawai di divisi terpilih.');
                     return;
                 }
 

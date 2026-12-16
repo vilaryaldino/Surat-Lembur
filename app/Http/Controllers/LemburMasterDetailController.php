@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Database\ConnectionInterface;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -12,18 +11,6 @@ use Illuminate\View\View;
 
 class LemburMasterDetailController extends Controller
 {
-    /**
-     * Ambil koneksi database Oracle.
-     */
-    private function oracle(): ConnectionInterface
-    {
-        return DB::connection('oracle');
-    }
-
-    /**
-     * Tampilkan halaman pengajuan surat lembur (Konsep 2: Master-Detail)
-     * beserta daftar divisi dan 15 riwayat transaksi master-detail terbaru.
-     */
     public function index(): View
     {
         $divisiList = [];
@@ -31,7 +18,7 @@ class LemburMasterDetailController extends Controller
         $dbError = null;
 
         try {
-            $oracle = $this->oracle();
+            $oracle = DB::connection('oracle');
 
             $divisiList = $oracle->select(
                 'SELECT ID_DIVISI, NAMA_DIVISI FROM M_DIVISI ORDER BY NAMA_DIVISI ASC'
@@ -78,32 +65,21 @@ class LemburMasterDetailController extends Controller
 
                 $detailsByMaster = [];
                 foreach ($detailRows as $detail) {
-                    $key = (string) $detail->id_transaksi;
-                    $detailsByMaster[$key][] = $detail;
+                    $detailsByMaster[(string) $detail->id_transaksi][] = $detail;
                 }
 
                 foreach ($riwayatMaster as $master) {
-                    $key = (string) $master->id_transaksi;
-                    $master->details = $detailsByMaster[$key] ?? [];
+                    $master->details = $detailsByMaster[(string) $master->id_transaksi] ?? [];
                 }
             }
         } catch (\Throwable $e) {
-            Log::error('Gagal memuat data awal LemburMasterDetailController', [
-                'error' => $e->getMessage(),
-            ]);
+            Log::error('Gagal memuat data lembur master-detail', ['error' => $e->getMessage()]);
             $dbError = 'Koneksi database Oracle bermasalah: ' . $e->getMessage();
         }
 
-        return view('lembur.master-detail', [
-            'divisiList' => $divisiList,
-            'riwayatMaster' => $riwayatMaster,
-            'dbError' => $dbError,
-        ]);
+        return view('lembur.master-detail', compact('divisiList', 'riwayatMaster', 'dbError'));
     }
 
-    /**
-     * Validasi dan simpan pengajuan lembur master-detail ke LEMBUR_M dan LEMBUR_D.
-     */
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
@@ -149,7 +125,7 @@ class LemburMasterDetailController extends Controller
 
             $jumlahPegawai = count($validated['details']);
 
-            $this->oracle()->transaction(function ($conn) use ($validated, $userCreate) {
+            DB::connection('oracle')->transaction(function ($conn) use ($validated, $userCreate) {
                 $seqRow = $conn->selectOne('SELECT SEQ_LEMBUR_M.NEXTVAL AS next_id FROM DUAL');
                 $idTransaksi = (int) $seqRow->next_id;
 
@@ -213,9 +189,7 @@ class LemburMasterDetailController extends Controller
                 ->route('lembur.master_detail.index')
                 ->with('success', "Pengajuan lembur master-detail berhasil disimpan ({$jumlahPegawai} pegawai).");
         } catch (\Throwable $e) {
-            Log::error('Gagal menyimpan pengajuan lembur master-detail', [
-                'error' => $e->getMessage(),
-            ]);
+            Log::error('Gagal menyimpan lembur master-detail', ['error' => $e->getMessage()]);
 
             return redirect()
                 ->back()

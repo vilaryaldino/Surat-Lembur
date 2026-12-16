@@ -4,13 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Pengajuan Surat Lembur')</title>
-
-    {{-- Tailwind CSS CDN --}}
     <script src="https://cdn.tailwindcss.com"></script>
-
-    {{-- Flatpickr CSS CDN --}}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-
     <style>
         .flatpickr-calendar {
             border-radius: 0.75rem;
@@ -31,13 +26,11 @@
         $isMasterDetail = request()->routeIs('lembur.master_detail.*');
     @endphp
 
-    {{-- Top Navigation / Header --}}
     <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
             <div class="flex items-center justify-between gap-3">
-                {{-- Brand --}}
                 <a href="{{ route('lembur.single.index') }}" class="flex items-center gap-3 group">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-700 text-white flex items-center justify-center shrink-0 shadow-sm group-hover:from-indigo-500 group-hover:to-indigo-600 transition">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm group-hover:bg-indigo-500 transition">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
                         </svg>
@@ -52,7 +45,6 @@
                     </div>
                 </a>
 
-                {{-- Desktop Navigation Menu --}}
                 <nav aria-label="Menu Utama" class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/70">
                     <a
                         href="{{ route('lembur.single.index') }}"
@@ -61,7 +53,7 @@
                         <svg class="w-4 h-4 {{ $isSingle ? 'text-indigo-600' : 'text-slate-400' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
                         </svg>
-                        <span>Konsep 1: Single Data</span>
+                        <span>Single Data</span>
                     </a>
                     <a
                         href="{{ route('lembur.master_detail.index') }}"
@@ -70,18 +62,11 @@
                         <svg class="w-4 h-4 {{ $isMasterDetail ? 'text-indigo-600' : 'text-slate-400' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
                         </svg>
-                        <span>Konsep 2: Master-Detail</span>
+                        <span>Master-Detail</span>
                     </a>
                 </nav>
-
-                {{-- Oracle Status Pill --}}
-                <span class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/80">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                    Oracle DB
-                </span>
             </div>
 
-            {{-- Mobile Navigation Menu (Thumb-friendly Tab Switcher) --}}
             <nav aria-label="Menu Mobile" class="md:hidden mt-3 grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200/70">
                 <a
                     href="{{ route('lembur.single.index') }}"
@@ -106,8 +91,6 @@
     </header>
 
     <main class="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
-
-        {{-- Alert Error Koneksi DB (jika ada) --}}
         @if (!empty($dbError))
             <div class="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 flex items-start gap-3">
                 <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -120,7 +103,6 @@
             </div>
         @endif
 
-        {{-- Flash Message: Success --}}
         @if (session('success'))
             <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900 flex items-start gap-3 shadow-sm">
                 <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -133,7 +115,6 @@
             </div>
         @endif
 
-        {{-- Flash Message: Error --}}
         @if (session('error'))
             <div class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900 flex items-start gap-3 shadow-sm">
                 <svg class="w-5 h-5 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -146,7 +127,6 @@
             </div>
         @endif
 
-        {{-- Validation Errors Summary --}}
         @if ($errors->any())
             <div class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900 shadow-sm">
                 <div class="flex items-center gap-2 font-semibold text-rose-800">
@@ -166,9 +146,7 @@
         @yield('content')
     </main>
 
-    {{-- Flatpickr JS CDN --}}
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-
     @stack('scripts')
 </body>
 </html>

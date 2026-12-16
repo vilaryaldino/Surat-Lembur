@@ -62,8 +62,8 @@ class LemburMasterDetailTest extends TestCase
         $response = $this->get('/lembur-master-detail');
 
         $response->assertStatus(200);
-        $response->assertSee('Konsep 1: Single Data');
-        $response->assertSee('Konsep 2: Master-Detail');
+        $response->assertSee('Single Data');
+        $response->assertSee('Master-Detail');
         $response->assertSee('ENGINEERING');
         $response->assertSee('Overhaul mesin lini 2');
         $response->assertSee('Handika');
